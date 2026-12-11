@@ -1,0 +1,47 @@
+CC373 Operating Systems - Lab 6: CPU Scheduling Policies
+=========================================================
+Team: Nour ahmad nabil (9576)  -  Abram Ehab (9541)
+
+What it does
+------------
+One program, lab6, that simulates 8 CPU scheduling policies and either draws
+their timeline (trace) or prints their statistics (stats):
+  1 FCFS   2-q RR (quantum q)   3 SPN   4 SRT   5 HRRN
+  6 FB-1   7 FB-2i              8-q Aging (quantum q)
+
+Compile
+-------
+    make            # builds ./lab6
+    make clean      # removes objects and the binary
+
+Run
+---
+Input is read from stdin, output goes to stdout:
+    ./lab6 < 01a-input.txt
+    cat 01a-input.txt | ./lab6
+
+Check against an expected output (no output from diff = pass):
+    ./lab6 < testcases/01a-input.txt | diff testcases/01a-output.txt -
+Run every supplied test (testcases/ folder next to the Makefile):
+    make test
+
+Input format
+------------
+    line 1: trace | stats
+    line 2: comma-separated policies, e.g. 1,2-4,3,8-1
+    line 3: last instant of the simulation
+    line 4: number of processes
+    then one line per process: Name,Arrival,Service   (policies 1-7)
+                               Name,Arrival,Priority  (policy 8)
+
+Source files
+------------
+    main.cpp           reads input, runs each requested policy, picks the printer
+    process.h          Process (input), ProcessState (per-run state), SimulationResult
+    input.h/.cpp       input parser
+    scheduling.h       one function per policy
+    scheduling_A.cpp   FCFS, RR, SRT, FB-1 (Person A)
+    scheduling_B.cpp   SPN, HRRN, FB-2i, Aging (Person B)
+    output.h           printer declarations
+    trace.cpp          trace (timeline) printer
+    stats.cpp          stats (table) printer
