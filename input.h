@@ -3,9 +3,17 @@
 
 #include "process.h"
 #include <vector>
+#include <string>
 
 using namespace std;
 
-void readInput(vector<Process>& processes);
+struct InputData {
+    string mode;
+    string policyLine;
+    int lastInstant;
+    vector<Process> processes;
+};
+
+InputData readInput();
 
 #endif

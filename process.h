@@ -24,4 +24,8 @@ struct SimulationResult {
     vector<int> finishTimes;
 };
 
+SimulationResult makeResult(int n, int lastInstant);
+
+vector<ProcessState> makeStates(const vector<Process>& processes);
+
 #endif
