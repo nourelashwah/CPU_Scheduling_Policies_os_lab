@@ -8,7 +8,7 @@ SimulationResult makeResult(int n, int lastInstant) {
     return r;
 }
 
-// One fresh ProcessState per process, so a policy never sees what an earlier policy changed.
+// One fresh ProcessState per process
 vector<ProcessState> makeStates(const vector<Process>& p) {
     vector<ProcessState> s(p.size());
     for (size_t i = 0; i < p.size(); i++) {
