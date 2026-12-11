@@ -1,13 +1,3 @@
-//  * Time moves in unit steps; interval t means [t, t+1).
-//  * Process (process.h) is the read-only input. Everything that changes while
-//    a policy runs lives in a ProcessState, one per process, created fresh here.
-//  * A policy fills SimulationResult:
-//      runningAtTime[t] = index of the process on the CPU during [t, t+1),
-//                         -1 if the CPU is idle
-//      finishTimes[i]   = finish time of process i, -1 if it never finished
-//    The trace printer derives '*' and '.' from these two vectors.
-//  * Ties go to the process listed first in the input, unless stated otherwise.
-
 #include <queue>
 #include <vector>
 #include "scheduling.h"
