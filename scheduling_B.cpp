@@ -29,8 +29,6 @@ static int runFor(SimulationResult& r, vector<ProcessState>& s, int i,
 
 // ---------------------------------------------------------------------------
 // 3) SPN — Shortest Process Next (non-preemptive)
-//    When the CPU is free, choose the ready process with the smallest service
-//    time and run it to completion.
 // ---------------------------------------------------------------------------
 SimulationResult SPN(vector<Process> p, int lastInstant) {
     int n = p.size();
@@ -52,9 +50,6 @@ SimulationResult SPN(vector<Process> p, int lastInstant) {
 
 // ---------------------------------------------------------------------------
 // 5) HRRN — Highest Response Ratio Next (non-preemptive)
-//    ratio = (waiting time + service time) / service time,
-//    waiting time = t - arrival (it has not run yet: non-preemptive).
-//    Choose the highest ratio and run it to completion.
 // ---------------------------------------------------------------------------
 SimulationResult HRRN(vector<Process> p, int lastInstant) {
     int n = p.size();
@@ -79,15 +74,6 @@ SimulationResult HRRN(vector<Process> p, int lastInstant) {
 
 // ---------------------------------------------------------------------------
 // 7) FB-2i — Feedback queues, level i has quantum 2^i (1, 2, 4, 8, ...)
-//    * New arrivals enter level 0 (highest priority).
-//    * Always serve the lowest non-empty level; inside a level, the earlier
-//      process in the input.
-//    * A process runs up to its quantum without being preempted. If it is not
-//      finished it moves one level down, UNLESS no other process is waiting,
-//      in which case it keeps its level (nobody else needs the CPU).
-//    * Processes arriving during a quantum are queued as they arrive, before
-//      the running process is put back.
-//    One min priority queue of (level, index) implements all the levels.
 // ---------------------------------------------------------------------------
 SimulationResult FB2i(vector<Process> p, int lastInstant) {
     int n = p.size();
@@ -127,13 +113,6 @@ SimulationResult FB2i(vector<Process> p, int lastInstant) {
 
 // ---------------------------------------------------------------------------
 // 8) Aging (Xinu style), parameter = quantum q
-//    Input's 3rd field is the initial priority (bigger = more important).
-//    Processes have no service time, so they never finish.
-//    At every scheduler call (every q time units):
-//      1. current process: priority reset to its initial priority
-//      2. every other eligible process (including one that just arrived): +1
-//      3. run the highest-priority process for q units
-//    Tie: the one that has waited more scheduler calls wins, then input order.
 // ---------------------------------------------------------------------------
 SimulationResult Aging(vector<Process> p, int lastInstant, int quantum) {
     int n = p.size();
