@@ -4,7 +4,6 @@
 #include "input.h"
 
 using namespace std;
-
 InputData readInput() {
     InputData data;
     string line;
@@ -17,7 +16,6 @@ InputData readInput() {
     bool aging = false;
     stringstream policyStream(data.policyLine);
     string policy;
-
     while (getline(policyStream, policy, ',')) {
         stringstream policyParts(policy);
         string policyID;
@@ -27,7 +25,6 @@ InputData readInput() {
             break;
         }
     }
-    //process info
     for (int i = 0; i < n; i++) {
         getline(cin, line);
         stringstream ss(line);
@@ -36,12 +33,12 @@ InputData readInput() {
         int value;
         ss >> p.name >> comma >> p.arrival >> comma >> value;
         if (aging) {
-            p.priority = value;
+            p.initialPriority = value;
             p.serviceTime = 0;
         }
         else {
             p.serviceTime = value;
-            p.priority = 0;
+            p.initialPriority = 0;
         }
         data.processes.push_back(p);
     }

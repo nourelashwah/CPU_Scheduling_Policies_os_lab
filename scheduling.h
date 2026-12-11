@@ -7,7 +7,7 @@
 using namespace std;
 
 SimulationResult FCFS (vector<Process> processes, int lastInstant);
-SimulationResult RR   (vector<Process> processes, int lastInstant, int quantum);
+SimulationResult RR(vector<Process> processes, int lastInstant, int quantum);
 SimulationResult SPN  (vector<Process> processes, int lastInstant);
 SimulationResult SRT  (vector<Process> processes, int lastInstant);
 SimulationResult HRRN (vector<Process> processes, int lastInstant);

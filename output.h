@@ -6,7 +6,6 @@
 #include "process.h"
 
 using namespace std;
-
 //(trace mode)
 void printTrace(const string& policyName, const vector<Process>& processes,
                 const SimulationResult& result, int lastInstant);
