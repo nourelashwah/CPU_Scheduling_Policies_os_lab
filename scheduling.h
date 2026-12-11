@@ -6,13 +6,13 @@
 
 using namespace std;
 
-void FCFS(vector<Process> processes);
-void RR(vector<Process> processes, int quantum);
-void SPN(vector<Process> processes);
-void SRT(vector<Process> processes);
-void HRRN(vector<Process> processes);
-void FB1(vector<Process> processes);
-void FB2i(vector<Process> processes);
-void Aging(vector<Process> processes, int quantum);
+SimulationResult FCFS (vector<Process> processes, int lastInstant);
+SimulationResult RR   (vector<Process> processes, int lastInstant, int quantum);
+SimulationResult SPN  (vector<Process> processes, int lastInstant);
+SimulationResult SRT  (vector<Process> processes, int lastInstant);
+SimulationResult HRRN (vector<Process> processes, int lastInstant);
+SimulationResult FB1  (vector<Process> processes, int lastInstant);
+SimulationResult FB2i (vector<Process> processes, int lastInstant);
+SimulationResult Aging(vector<Process> processes, int lastInstant, int quantum);
 
 #endif
