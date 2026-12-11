@@ -2,7 +2,7 @@ CXX      = g++
 CXXFLAGS = -std=c++17 -Wall -Wextra -O2
 
 # every object file of the program (one per .cpp)
-OBJS = main.o process.o input.o scheduling_A.o scheduling_B.o trace.o stats.o
+OBJS = main.o process.o input.o scheduling_A.o scheduling_B.o output.o stats.o
 
 # link all objects 
 lab6: $(OBJS)

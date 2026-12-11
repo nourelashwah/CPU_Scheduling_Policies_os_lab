@@ -1,4 +1,6 @@
+
 #include <iostream>
+#include <sstream>
 #include <string>
 #include "input.h"
 #include "scheduling.h"
@@ -6,40 +8,82 @@
 
 using namespace std;
 
-int main() {
+int main()
+{
 
     InputData data = readInput();
 
-    if (data.mode == "trace") {
+    bool trace = (data.mode.compare(0, 5, "trace") == 0);
 
-        if (data.policyLine == "1") {
+    stringstream policies(data.policyLine);
+    string token;
 
-            SimulationResult result = FCFS(data.processes, data.lastInstant);
+    while (getline(policies, token, ','))
+    {
 
-            printTrace("FCFS", data.processes, result, data.lastInstant);
+        // Split "id" or "id-q" into policy number and optional parameter
+        size_t dash = token.find('-');
+
+        int id = stoi(token.substr(0, dash));
+        int q = (dash == string::npos) ? 1 : stoi(token.substr(dash + 1));
+
+        SimulationResult result;
+        string name;
+
+        switch (id)
+        {
+
+        case 1:
+            name = "FCFS";
+            result = FCFS(data.processes, data.lastInstant);
+            break;
+
+        case 2:
+            name = "RR-" + to_string(q);
+            result = RR(data.processes, data.lastInstant, q);
+            break;
+
+        case 3:
+            name = "SPN";
+            result = SPN(data.processes, data.lastInstant);
+            break;
+
+        case 4:
+            name = "SRT";
+            result = SRT(data.processes, data.lastInstant);
+            break;
+
+        case 5:
+            name = "HRRN";
+            result = HRRN(data.processes, data.lastInstant);
+            break;
+
+        case 6:
+            name = "FB-1";
+            result = FB1(data.processes, data.lastInstant);
+            break;
+
+        case 7:
+            name = "FB-2i";
+            result = FB2i(data.processes, data.lastInstant);
+            break;
+
+        case 8:
+            name = "Aging";
+            result = Aging(data.processes, data.lastInstant, q);
+            break;
+
+        default:
+            continue;
         }
 
-        else if (data.policyLine.find("2-") == 0) {
-
-            int quantum = stoi(data.policyLine.substr(2));
-
-            SimulationResult result = RR(data.processes, data.lastInstant, quantum);
-
-            printTrace("RR-" + to_string(quantum), data.processes, result, data.lastInstant);
+        if (trace)
+        {
+            printTrace(name, data.processes, result, data.lastInstant);
         }
-
-        else if (data.policyLine == "4") {
-
-            SimulationResult result = SRT(data.processes, data.lastInstant);
-
-            printTrace("SRT", data.processes, result, data.lastInstant);
-        }
-
-        else if (data.policyLine == "6") {
-
-            SimulationResult result = FB1(data.processes, data.lastInstant);
-
-            printTrace("FB-1", data.processes, result, data.lastInstant);
+        else
+        {
+            printStats(name, data.processes, result);
         }
     }
 

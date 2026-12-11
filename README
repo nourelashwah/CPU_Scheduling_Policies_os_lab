@@ -43,5 +43,5 @@ Source files
     scheduling_A.cpp   FCFS, RR, SRT, FB-1 (Person A)
     scheduling_B.cpp   SPN, HRRN, FB-2i, Aging (Person B)
     output.h           printer declarations
-    trace.cpp          trace (timeline) printer
+    output.cpp         trace (timeline) printer
     stats.cpp          stats (table) printer
